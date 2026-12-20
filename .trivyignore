@@ -1,7 +1,3 @@
-# Dev-server only (Vite/esbuild) - not shipped in nginx:1.27-alpine dist/
-GHSA-67mh-4wv8-2f99 exp:2027-03-20
-
-# ESLint v8 / CLI tooling glob issue - defer until flat-config migration
-GHSA-c6wh-w8c3-cv3g exp:2027-03-20
-
-
+# Temporary exception: upstream CLI/tooling node-tar advisories (no app code change)
+CVE-2026-59873 exp:2027-01-20
+CVE-2026-73566 exp:2027-01-20

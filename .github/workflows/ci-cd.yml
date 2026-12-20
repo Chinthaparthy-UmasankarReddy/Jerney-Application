@@ -171,6 +171,7 @@ jobs:
           ignore-unfixed: true
           vuln-type: os,library
           severity: CRITICAL,HIGH
+          trivyignores: .trivyignore
           timeout: 10m
 
       - name: Configure AWS credentials via OIDC
