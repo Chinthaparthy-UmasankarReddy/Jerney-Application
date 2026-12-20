@@ -150,16 +150,17 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build image locally for scanning
-        uses: docker/build-push-action@v6
+      - name: Run Trivy vulnerability scan on built image
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
-          context: ./${{ matrix.component }}
-          file: ./${{ matrix.component }}/Dockerfile
-          pull: true
-          no-cache: true
-          load: true
-          push: false
-          tags: jerney-${{ matrix.component }}:scan
+          image-ref: jerney-${{ matrix.component }}:scan
+          format: table
+          exit-code: "1"
+          ignore-unfixed: true
+          vuln-type: os
+          severity: CRITICAL,HIGH
+          opts: --ignorefile .trivyignore
+          timeout: 10m
 
       - name: Run Trivy vulnerability scan on built image
         uses: aquasecurity/trivy-action@v0.36.0
