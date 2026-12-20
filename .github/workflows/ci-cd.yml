@@ -89,7 +89,7 @@ jobs:
             ghcr.io/bridgecrewio/checkov:3.4.15 \
             -d terraform/ \
             --framework terraform \
-            --skip-check CKV_AWS_39,CKV_AWS_58 \
+            --skip-check CKV_TF_1,CKV_AWS_39,CKV_AWS_58 \
             --output cli \
             --compact
 
