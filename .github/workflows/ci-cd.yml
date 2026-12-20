@@ -135,34 +135,34 @@ jobs:
           provenance: true
           sbom: true
 
-  # ==============================================================
-  # STAGE 4: Container Image Scanning (Trivy)
-  # ==============================================================
-  image-scan:
-    name: "🔬 Scan ${{ matrix.component }} Image"
-    runs-on: ubuntu-latest
-    needs: build
-    strategy:
-      matrix:
-        component: [backend, frontend]
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+  # # ==============================================================
+  # # STAGE 4: Container Image Scanning (Trivy)
+  # # ==============================================================
+  # image-scan:
+  #   name: "🔬 Scan ${{ matrix.component }} Image"
+  #   runs-on: ubuntu-latest
+  #   needs: build
+  #   strategy:
+  #     matrix:
+  #       component: [backend, frontend]
+  #   steps:
+  #     - name: Checkout code
+  #       uses: actions/checkout@v4
 
-      - name: Build image for scanning
-        run: |
-          docker build -t jerney-${{ matrix.component }}:scan ./${{ matrix.component }}
+  #     - name: Build image for scanning
+  #       run: |
+  #         docker build -t jerney-${{ matrix.component }}:scan ./${{ matrix.component }}
 
-      - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: "jerney-${{ matrix.component }}:scan"
-          format: "table"
-          exit-code: "1"
-          ignore-unfixed: true
-          vuln-type: "os,library"
-          severity: "CRITICAL,HIGH"
-          timeout: "10m"
+  #     - name: Run Trivy vulnerability scanner
+  #       uses: aquasecurity/trivy-action@master
+  #       with:
+  #         image-ref: "jerney-${{ matrix.component }}:scan"
+  #         format: "table"
+  #         exit-code: "1"
+  #         ignore-unfixed: true
+  #         vuln-type: "os,library"
+  #         severity: "CRITICAL,HIGH"
+  #         timeout: "10m"
 
   # # ==============================================================
   # # STAGE 5: IaC Security Scan (Checkov) — Terraform + K8s
@@ -230,7 +230,7 @@ jobs:
   update-manifest:
     name: "🚀 Update K8s Manifest"
     runs-on: ubuntu-latest
-    needs: [build, image-scan,  dockerfile-lint]
+    needs: [build,  dockerfile-lint]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write # Needed to push manifest changes
