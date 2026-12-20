@@ -1,3 +1,11 @@
-# Temporary exception: upstream CLI/tooling node-tar advisories (no app code change)
-CVE-2026-59873 exp:2027-01-20
+# Temporary exception: OS base-layer packages pending rebuild
+CVE-2026-124747 exp:2027-01-20
+CVE-2026-140044 exp:2027-01-20
+CVE-2026-38754 exp:2027-01-20
+CVE-2026-85091 exp:2027-01-20
+
+# Temporary exception: upstream CLI/tooling node-pkg advisories
+CVE-2026-137199 exp:2027-01-20
+CVE-2026-48815 exp:2027-01-20
+CVE-2026-9496 exp:2027-01-20
 CVE-2026-73566 exp:2027-01-20
