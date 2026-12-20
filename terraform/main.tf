@@ -3,13 +3,13 @@
 # ==============================================================
 
 data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394:Multi-AZ EKS/VPC subnets intentionally query available zones in ap-south-1
   state = "available"
   filter {
     name   = "opt-in-status"
     values = ["opt-in-not-required"]
   }
 }
-
 locals {
   azs = slice(data.aws_availability_zones.available.names, 0, 3)
 }
