@@ -1,5 +1,5 @@
-aws_region      = "us-east-1"
+aws_region      = "ap-south-1"
 environment     = "dev"
 cluster_name    = "jerney-eks"
-cluster_version = "1.32"
+cluster_version = "1.36"
 vpc_cidr        = "10.0.0.0/16"
