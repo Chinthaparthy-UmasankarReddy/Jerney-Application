@@ -184,13 +184,17 @@ jobs:
       #     skip_check: CKV_AWS_39,CKV_AWS_58  # Public EKS endpoint (intentional for dev)
       #     output_format: cli
 
-      - name: Run Checkov on Terraform
-        uses: bridgecrewio/checkov-action@v12
-        with:
-          directory: terraform/
-          framework: terraform
-          output-format: cli
-          soft-fail: "false"
+      - name: Checkov Terraform Scan
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}:/workspace" \
+            -w /workspace \
+            ghcr.io/bridgecrewio/checkov:3.4.15 \
+            -d terraform/ \
+            --framework terraform \
+            --skip-check CKV_AWS_39,CKV_AWS_58 \
+            --output cli \
+            --compact
 
       - name: Run Checkov on Kubernetes manifests
         uses: bridgecrewio/checkov-action@v12
